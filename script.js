@@ -307,10 +307,41 @@
     });
   }
 
+  function initScrollReveal() {
+    var targets = document.querySelectorAll(".reveal");
+    if (targets.length === 0) return;
+
+    if (!("IntersectionObserver" in window)) {
+      // No IntersectionObserver support — content is already visible via the
+      // CSS default (.reveal only animates entrance, never gates visibility).
+      targets.forEach(function (el) {
+        el.classList.add("revealed");
+      });
+      return;
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    targets.forEach(function (el) {
+      observer.observe(el);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initLanguage();
     initMobileNav();
     initTestimonialCarousel();
     initRegistrationForm();
+    initScrollReveal();
   });
 })();
