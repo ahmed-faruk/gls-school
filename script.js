@@ -307,47 +307,10 @@
     });
   }
 
-  // Signature element: the hero headline's baseline draws from a dotted
-  // "tracing" line into a solid stroke once, on load.
-  function initHeroBaseline() {
-    var el = document.getElementById("hero-baseline");
-    if (!el) return;
-    requestAnimationFrame(function () {
-      el.classList.add("drawn");
-    });
-  }
-
-  // The programs path (KG -> Primary -> Prep -> Secondary) draws in once
-  // as it enters the viewport — a real sequence, not decoration.
-  function initProgramsPath() {
-    var el = document.getElementById("programs-path");
-    if (!el) return;
-
-    if (!("IntersectionObserver" in window)) {
-      el.classList.add("drawn");
-      return;
-    }
-
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("drawn");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.4 }
-    );
-    observer.observe(el);
-  }
-
   document.addEventListener("DOMContentLoaded", function () {
     initLanguage();
     initMobileNav();
     initTestimonialCarousel();
     initRegistrationForm();
-    initHeroBaseline();
-    initProgramsPath();
   });
 })();
