@@ -1,10 +1,14 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+  <script>document.documentElement.classList.add('js');</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="meta.title">مدرسة جلوريز للغات</title>
   <meta name="description" data-i18n-attr="content" data-i18n="meta.description" content="مدرسة جلوريز للغات - الشيخ زايد، السادس من أكتوبر">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -43,30 +47,37 @@
   <main id="top">
 
     <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="blob blob-coral" aria-hidden="true"></div>
+      <div class="blob blob-mint" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="hero-text">
-          <p class="eyebrow" data-i18n="hero.eyebrow">حضانة &mdash; ثانوية · الشيخ زايد</p>
-          <h1 data-i18n="hero.title">من أول حرف، إلى أول قصة</h1>
-          <p class="hero-sub" data-i18n="hero.subtitle">قبل أن تصبح كلمة، كانت خطًا مترددًا يتبع نقاطًا. في جلوريز، نرافق كل طفل في هذه الرحلة بالعربية والإنجليزية معًا، خطوة بخطوة، حتى يكتب قصته الخاصة.</p>
-          <a href="#register" class="btn btn-primary" data-i18n="hero.cta">سجلي اهتمامك الآن</a>
+          <p class="eyebrow hero-anim" style="--d:0" data-i18n="hero.eyebrow">حضانة &mdash; ثانوية · الشيخ زايد</p>
+          <h1 class="hero-anim" style="--d:1" data-i18n="hero.title">من أول حرف، إلى أول قصة</h1>
+          <p class="hero-sub hero-anim" style="--d:2" data-i18n="hero.subtitle">قبل أن تصبح كلمة، كانت خطًا مترددًا يتبع نقاطًا. في جلوريز، نرافق كل طفل في هذه الرحلة بالعربية والإنجليزية معًا، خطوة بخطوة، حتى يكتب قصته الخاصة.</p>
+          <a href="#register" class="btn btn-primary hero-anim" style="--d:3" data-i18n="hero.cta">سجلي اهتمامك الآن</a>
         </div>
-        <div class="hero-media" aria-hidden="true">
+        <div class="hero-media hero-anim" style="--d:2" aria-hidden="true">
           <div class="hero-media-block"></div>
         </div>
       </div>
     </section>
 
+    <div class="wave-divider wave-surface-to-paper" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,70 L0,70 Z"/></svg>
+    </div>
+
     <section class="quick-facts">
-      <div class="container quick-facts-grid">
-        <div class="fact">
-          <strong data-i18n="facts.founded.value">2016</strong>
+      <div class="container facts-grid reveal-group">
+        <div class="fact-card fact-coral reveal">
+          <strong class="stat-value" data-value="2016" data-i18n="facts.founded.value">2016</strong>
           <span data-i18n="facts.founded.label">تأسست عام</span>
         </div>
-        <div class="fact">
+        <div class="fact-card fact-sky reveal">
           <strong data-i18n="facts.stages.value">حضانة &ndash; ثانوية</strong>
           <span data-i18n="facts.stages.label">المراحل الدراسية</span>
         </div>
-        <div class="fact">
+        <div class="fact-card fact-mint reveal">
           <strong data-i18n="facts.location.value">الشيخ زايد، 6 أكتوبر</strong>
           <span data-i18n="facts.location.label">الموقع</span>
         </div>
@@ -111,29 +122,29 @@
     <section id="why-us" class="why-us">
       <div class="container">
         <h2 data-i18n="whyUs.title">ما الذي يجعلنا مختلفين فعلاً</h2>
-        <div class="feature-grid">
-          <div class="feature">
-            <span class="feature-icon" aria-hidden="true">✎</span>
+        <div class="features-grid reveal-group">
+          <div class="feature-card reveal">
+            <span class="feature-badge badge-coral" aria-hidden="true">✎</span>
             <h3 data-i18n="whyUs.teachers.title">مدرسة واحدة، من الحضانة للثانوية</h3>
             <p data-i18n="whyUs.teachers.body">معلمو المراحل المختلفة يجتمعون كل فصل دراسي لتوحيد الأسلوب، فلا يشعر الطالب بأنه انتقل إلى مدرسة أخرى كل عام.</p>
           </div>
-          <div class="feature">
-            <span class="feature-icon" aria-hidden="true">✓</span>
+          <div class="feature-card reveal">
+            <span class="feature-badge badge-sky" aria-hidden="true">✓</span>
             <h3 data-i18n="whyUs.safety.title">فصول لا تتجاوز عدد أصابع اليدين مضاعفًا</h3>
             <p data-i18n="whyUs.safety.body">حجم الفصل مصمم عمدًا ليسمح للمعلم بمتابعة كل طالب بالاسم، لا برقم في كشف الحضور.</p>
           </div>
-          <div class="feature">
-            <span class="feature-icon" aria-hidden="true">🖋</span>
+          <div class="feature-card reveal">
+            <span class="feature-badge badge-mint" aria-hidden="true">🖋</span>
             <h3 data-i18n="whyUs.bilingual.title">لغتان في نفس الحصة، لا حصتان منفصلتان</h3>
             <p data-i18n="whyUs.bilingual.body">الرياضيات والعلوم تُدرّس أحيانًا بالإنجليزية وأحيانًا بالعربية، فيتعلم الطالب أن يفكر باللغتين لا أن يترجم بينهما.</p>
           </div>
-          <div class="feature">
-            <span class="feature-icon" aria-hidden="true">✎</span>
+          <div class="feature-card reveal">
+            <span class="feature-badge badge-yellow" aria-hidden="true">✎</span>
             <h3 data-i18n="whyUs.activities.title">يوم اللغة الإنجليزية كل فصل دراسي</h3>
             <p data-i18n="whyUs.activities.body">مسرحيات وعروض ومسابقات يقودها الطلاب أنفسهم بالإنجليزية، لا عرض يشاهده الأهل فقط.</p>
           </div>
-          <div class="feature">
-            <span class="feature-icon" aria-hidden="true">✓</span>
+          <div class="feature-card reveal">
+            <span class="feature-badge badge-coral" aria-hidden="true">✓</span>
             <h3 data-i18n="whyUs.communication.title">تقرير أسبوعي، لا تقرير آخر الفصل فقط</h3>
             <p data-i18n="whyUs.communication.body">تعرفين كيف كان أسبوع ابنك أكاديميًا وسلوكيًا، لا أن تفاجئي بالتقرير النهائي.</p>
           </div>
@@ -155,6 +166,10 @@
         </div>
       </div>
     </section>
+
+    <div class="wave-divider wave-surface-to-paper" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,70 L0,70 Z"/></svg>
+    </div>
 
     <section id="testimonials" class="testimonials">
       <div class="container">

@@ -307,10 +307,127 @@
     });
   }
 
+  var prefersReducedMotion = window.matchMedia
+    ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    : false;
+
+  // Card stagger-in: fade+rise as each reveal group enters the
+  // viewport, staggered per card. Skipped entirely under
+  // prefers-reduced-motion (CSS already renders .reveal at full
+  // opacity in that case — see the media query in styles.css).
+  function initCardReveal() {
+    if (prefersReducedMotion) return;
+
+    var grids = document.querySelectorAll(".reveal-group");
+    if (!grids.length) return;
+
+    if (!("IntersectionObserver" in window)) {
+      document.querySelectorAll(".reveal").forEach(function (el) {
+        el.classList.add("revealed");
+      });
+      return;
+    }
+
+    grids.forEach(function (grid) {
+      var tiles = Array.prototype.slice.call(grid.querySelectorAll(".reveal"));
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              observer.unobserve(entry.target);
+              var index = tiles.indexOf(entry.target);
+              var delay = Math.max(index, 0) * 90;
+              setTimeout(function () {
+                entry.target.classList.add("revealed");
+              }, delay);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      tiles.forEach(function (tile) {
+        observer.observe(tile);
+      });
+    });
+  }
+
+  // Stat count-up: numeric Quick Facts values tween from 0 to their
+  // real value once the tile enters the viewport.
+  function initStatCountUp() {
+    var els = document.querySelectorAll(".stat-value[data-value]");
+    if (!els.length) return;
+
+    function animateValue(el, target) {
+      if (prefersReducedMotion) {
+        el.textContent = target;
+        return;
+      }
+      var start = 0;
+      var duration = 900;
+      var startTime = null;
+
+      function tick(timestamp) {
+        if (startTime === null) startTime = timestamp;
+        var progress = Math.min((timestamp - startTime) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(start + (target - start) * eased);
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = target;
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(function (el) {
+        el.textContent = el.getAttribute("data-value");
+      });
+      return;
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            observer.unobserve(entry.target);
+            var target = parseInt(entry.target.getAttribute("data-value"), 10);
+            if (!isNaN(target)) animateValue(entry.target, target);
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+    els.forEach(function (el) {
+      observer.observe(el);
+    });
+  }
+
+  // Sticky header gains a shadow/border once the page scrolls past
+  // the hero, giving the page a sense of depth as you move through it.
+  function initHeaderScrollShadow() {
+    var header = document.querySelector(".site-header");
+    if (!header) return;
+
+    function update() {
+      if (window.scrollY > 8) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initLanguage();
     initMobileNav();
     initTestimonialCarousel();
     initRegistrationForm();
+    initCardReveal();
+    initStatCountUp();
+    initHeaderScrollShadow();
   });
 })();
