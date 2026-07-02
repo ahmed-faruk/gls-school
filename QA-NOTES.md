@@ -115,3 +115,34 @@ unseen.
 | Accent-dark link on white | 7.26 | AA pass |
 | White on dark surface band | 16.84 | AA pass |
 | White/70% on dark surface (fact labels) | 8.03 | AA pass |
+
+## QA Pass — GH-13 (warm organic + motion, screenshot-verified)
+
+Direction pivoted mid-ticket per stakeholder feedback: bento grid dropped (SaaS-flavored),
+replaced with the warm organic education style (floating blob shapes, wavy section
+dividers, friendly rounded cards with colored icon badges). Kept: El Messiri + Cairo
+bilingual Google Fonts, vibrant palette, full named-motion list.
+
+### Verified via screenshot (headless Chromium)
+- [x] Desktop 1440px AR: blobs + wave divider + colorful fact cards render; El Messiri display font visibly loaded
+- [x] Desktop 1440px EN (toggled via real `#lang-toggle` click): mirrors LTR correctly, Latin El Messiri renders
+- [x] Mobile 375px AR: header intact, blobs/wave/cards stack correctly
+- [x] Why-Us cards reveal on real scroll (`scrollIntoViewIfNeeded`) with stagger — full-page captures show opacity 0 only because they don't scroll (tool artifact, not a bug; verified via page.evaluate)
+- [x] Reduced-motion emulation: all content visible, ambient animations disabled
+- [x] Two-frame hero capture confirms entrance animation completes (not stuck hidden)
+
+### Bugs caught and fixed by this loop
+- Reduced-motion cascade: `html.js .reveal` outranked the reduced-motion override, leaving
+  tiles invisible — fixed by matching specificity inside the media query
+- Contrast: white small text on the light gradient stops (coral #ff6b52 = 2.81, sky = 2.62,
+  mint = 2.32) failed AA — fact-card gradients darkened so the lightest stop passes
+  (#cc4428 = 4.75, #33739e = 5.14, #25805b = 4.86); lighter hues kept only on decorative
+  aria-hidden icon badges and blobs
+
+### Static checks
+- [x] `node -c script.js`, HTML parse, CSS brace balance (156/156)
+- [x] i18n key parity: 74/74 both dictionaries, no orphans
+
+### Remaining manual
+- [ ] 768px tablet spot-check
+- [ ] Form/nav/map functional re-check (logic untouched)
