@@ -69,3 +69,49 @@ before merging:
 | Raw pen-red on paper | 4.10 | AA-large only — restricted to large/bold/decorative use |
 | Ink on paper-alt | 9.56 | AA pass |
 | Paper on ink (footer) | 10.67 | AA pass |
+
+## QA Pass — GH-11 (simplification, screenshot-verified)
+
+Unlike every prior pass, this one was actually rendered and inspected: installed headless
+Chromium via `npx playwright install chromium` and screenshotted the real page at multiple
+widths/languages before calling anything done — closing the gap that let #6/#8/#10 ship
+unseen.
+
+### What the first screenshot (pre-fix) showed was wrong
+- Section backgrounds barely differed in tone — the whole page read as one flat beige block
+- The hero SVG illustration (a squiggly hand-drawn line on ruled paper) looked like amateur
+  clip-art, not a premium placeholder
+- Weak typographic contrast/hierarchy overall
+
+### What changed
+- Removed the hero SVG illustration, the animated dotted/solid baseline SVG, and the
+  animated programs-path SVG (all "Copybook"-specific, all unverified before this pass)
+- One confident accent color (`--accent`, a warm red) instead of a multi-hue thematic
+  palette; clear alternating white/`--surface`/dark-band section rhythm
+- Larger, bolder system-font type scale; simple solid-color placeholder blocks (gallery,
+  hero media) instead of illustrated SVGs
+- Dropped the Google Fonts (Fraunces/Amiri) dependency — one less unverified variable
+- Found and fixed via a second screenshot: the header logo text ("مدرسة جلوريز للغات")
+  wrapped to 3 lines at 375px width, breaking the header — fixed by hiding the text below
+  520px and keeping just the logo mark, plus `white-space: nowrap` + ellipsis above that
+
+### Verified via screenshot (not just static checks)
+- [x] Desktop (1440px), Arabic/RTL — clean section rhythm, no overlap, hero/cards/testimonials all read correctly
+- [x] Desktop (1440px), English/LTR (toggled live via the actual `#lang-toggle` button) — mirrors correctly, no leftover RTL artifacts
+- [x] Mobile (375px), Arabic/RTL — header fixed after the wrap bug found above; hero/CTA/media stack correctly
+- [x] HTML parse, `node -c script.js`, i18n key parity (74/74), CSS brace balance (109/109)
+- [x] WCAG AA contrast on the simplified palette — all pairs pass (4.99–16.84 ratio, see table below)
+- [ ] Manual: 768px/1024px tablet widths (not screenshotted this pass — spot-check before merging)
+- [ ] Manual: form validation/mailto submission, nav toggle click, map iframe (logic unchanged since GH-9, but re-verify after the markup/CSS changes)
+- [ ] Manual: `prefers-reduced-motion` — no longer has custom animations to gate (only the existing `.btn-primary:hover` transform), so low risk, but worth a quick check
+
+### Contrast check detail — simplified palette
+| Pair | Ratio | Result |
+|---|---|---|
+| Ink on white | 14.94 | AA pass |
+| Ink on surface (tan band) | 13.24 | AA pass |
+| Muted text on white | 5.72 | AA pass |
+| White on accent button | 4.99 | AA pass |
+| Accent-dark link on white | 7.26 | AA pass |
+| White on dark surface band | 16.84 | AA pass |
+| White/70% on dark surface (fact labels) | 8.03 | AA pass |
