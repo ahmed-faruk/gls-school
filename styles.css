@@ -1,20 +1,21 @@
+/* ============================================================
+   "The Copybook" — design direction for Glories Language School.
+   See projects/gls-school/technical-designs/frontend-design-redesign.md
+   (apexyard fork) for the full brief/critique. Every device on this
+   page (ruled baselines, the page-fold, the marking-pen red, the
+   torn-corner cards) is drawn from the actual artifact a child uses
+   to learn to read and write in two languages: a copybook.
+   ============================================================ */
+
 :root {
-  /* 2026 "nature distilled" palette: warm, earthy, calm — chosen over the
-     louder neon/dopamine variant because it reads as trustworthy/safe for
-     a children's school rather than gimmicky. */
-  --color-primary: #2f6e63;
-  --color-primary-dark: #1f4d45;
-  --color-primary-soft: #d9ece7;
-  --color-accent: #c8724f;
-  --color-accent-soft: #f0d5c4;
-  --color-sage: #94a985;
-  --color-sage-soft: #e3ead9;
-  --color-surface: #fffdf9;
-  --color-surface-alt: #f7efe4;
-  --color-text: #2b2621;
-  --color-text-muted: #6b6154;
-  --color-border: #e8dfd0;
-  --color-error: #c0392b;
+  --ink: #24352c;
+  --paper: #f3e8d2;
+  --paper-alt: #eadcc0;
+  --pen-red: #c5432b;
+  --pen-red-text: #a83722; /* darker variant for small text/links — AA on --paper */
+  --chalk-teal: #4e8b7c;
+  --pencil-gray: #5b5347;
+  --error: #a83722;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -23,11 +24,18 @@
   --space-5: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
   --space-6: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
 
-  --radius: 20px;
-  --shadow-soft: 0 1px 2px rgba(43, 38, 33, 0.06), 0 8px 24px rgba(43, 38, 33, 0.08);
-  --shadow-lifted: 0 2px 4px rgba(43, 38, 33, 0.08), 0 16px 32px rgba(43, 38, 33, 0.12);
-  --font-family: "Segoe UI", "Tahoma", "Geeza Pro", "Cairo", system-ui, sans-serif;
+  --radius: 14px;
+  --shadow-soft: 0 1px 2px rgba(36, 53, 44, 0.08), 0 6px 18px rgba(36, 53, 44, 0.08);
+
+  --font-body: "Segoe UI", "Tahoma", "Geeza Pro", system-ui, sans-serif;
+  --font-display-en: "Fraunces", Georgia, serif;
+  --font-display-ar: "Amiri", "Geeza Pro", "Traditional Arabic", serif;
 }
+
+/* Fraunces + Amiri are the only external assets on this page — a
+   deliberate exception to an otherwise zero-dependency build, loaded
+   via <link> in index.html with font-display: swap so body text
+   (system fonts) renders immediately regardless of load time. */
 
 * {
   box-sizing: border-box;
@@ -39,9 +47,9 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font-family);
-  color: var(--color-text);
-  background: var(--color-surface);
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
   line-height: 1.6;
 }
 
@@ -57,40 +65,46 @@ img, svg {
 }
 
 h1, h2, h3 {
-  line-height: 1.25;
+  line-height: 1.2;
   margin-block: 0 var(--space-3);
+  font-family: var(--font-display-en);
+  font-weight: 600;
+}
+
+:root[lang="ar"] h1,
+:root[lang="ar"] h2,
+:root[lang="ar"] h3 {
+  font-family: var(--font-display-ar);
+  font-weight: 700;
 }
 
 h2 {
   font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem);
   text-align: center;
-  letter-spacing: -0.01em;
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--pen-red-text);
 }
 
 .btn {
   display: inline-block;
   padding: var(--space-3) var(--space-5);
-  border-radius: 999px;
-  font-weight: 600;
+  border-radius: 6px;
+  font-weight: 700;
   text-decoration: none;
   border: none;
   cursor: pointer;
   font-size: 1rem;
-  box-shadow: var(--shadow-soft);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.15s ease;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  background: var(--pen-red);
   color: #fff;
 }
 
 .btn-primary:hover {
-  box-shadow: var(--shadow-lifted);
   transform: translateY(-2px);
 }
 
@@ -98,8 +112,8 @@ a {
 .site-header {
   position: sticky;
   top: 0;
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
+  background: var(--paper);
+  border-bottom: 2px dotted var(--paper-alt);
   z-index: 50;
 }
 
@@ -116,7 +130,7 @@ a {
   align-items: center;
   gap: var(--space-2);
   text-decoration: none;
-  color: var(--color-text);
+  color: var(--ink);
   font-weight: 700;
 }
 
@@ -127,10 +141,19 @@ a {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--color-primary);
-  color: #fff;
+  background: var(--ink);
+  color: var(--paper);
   font-size: 0.75rem;
   font-weight: 700;
+  font-family: var(--font-display-en);
+}
+
+.logo-text {
+  font-family: var(--font-display-en);
+}
+
+:root[lang="ar"] .logo-text {
+  font-family: var(--font-display-ar);
 }
 
 .main-nav {
@@ -141,19 +164,19 @@ a {
 
 .main-nav a {
   text-decoration: none;
-  color: var(--color-text);
+  color: var(--ink);
   font-weight: 500;
 }
 
 .main-nav a:hover {
-  color: var(--color-primary);
+  color: var(--pen-red-text);
 }
 
 .nav-cta {
-  background: var(--color-accent);
-  color: var(--color-text) !important;
+  background: var(--pen-red);
+  color: #fff !important;
   padding: var(--space-2) var(--space-3);
-  border-radius: 999px;
+  border-radius: 6px;
 }
 
 .header-actions {
@@ -169,17 +192,18 @@ a {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: var(--color-surface-alt);
-  color: var(--color-primary);
+  background: var(--paper-alt);
+  color: var(--ink);
 }
 
 .lang-toggle {
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  border-radius: 6px;
   padding: var(--space-1) var(--space-3);
   font-weight: 700;
   cursor: pointer;
+  color: var(--ink);
 }
 
 .nav-toggle {
@@ -195,75 +219,119 @@ a {
 .nav-toggle span {
   width: 22px;
   height: 2px;
-  background: var(--color-text);
+  background: var(--ink);
 }
 
-/* Hero */
+/* Hero — "open book" spread: text panel + illustrative panel, a soft
+   center-fold shadow between them on wide screens. */
 .hero {
   position: relative;
-  background: var(--color-surface-alt);
   padding-block: var(--space-6);
-  overflow: hidden;
-}
-
-.hero::before,
-.hero::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  border-radius: 62% 38% 55% 45% / 45% 55% 42% 58%;
-  filter: blur(0.5px);
-}
-
-.hero::before {
-  inset-inline-start: -8%;
-  top: -12%;
-  width: 320px;
-  height: 320px;
-  background: var(--color-sage-soft);
-}
-
-.hero::after {
-  inset-inline-end: -6%;
-  bottom: -14%;
-  width: 260px;
-  height: 260px;
-  background: var(--color-accent-soft);
+  background: var(--paper);
 }
 
 .hero-inner {
   position: relative;
-  z-index: 1;
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: var(--space-5);
   align-items: center;
 }
 
+/* The center-fold shadow only makes sense once the two panels sit
+   side by side — it's dropped entirely below the 860px breakpoint
+   rather than hidden, since the panels stack there. */
+@media (min-width: 861px) {
+  .hero-inner::after {
+    content: "";
+    position: absolute;
+    top: 4%;
+    bottom: 4%;
+    inset-inline-start: calc(52.4% - 1px);
+    width: 24px;
+    margin-inline-start: -12px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(36, 53, 44, 0.08) 45%,
+      rgba(36, 53, 44, 0.08) 55%,
+      transparent
+    );
+    pointer-events: none;
+  }
+}
+
 .eyebrow {
-  color: var(--color-primary);
+  color: var(--pen-red-text);
   font-weight: 700;
   margin: 0 0 var(--space-2);
   text-transform: uppercase;
   font-size: 0.85rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
 }
 
 .hero h1 {
   font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+/* Signature element: the confidence baseline — draws from a dotted
+   "tracing" line into a solid stroke once, on load. Literalizes a
+   child's handwriting/language journey. Disabled under
+   prefers-reduced-motion (see bottom of file). */
+.hero-baseline {
+  position: relative;
+  display: inline-block;
+  margin-block-end: var(--space-4);
+}
+
+.hero-baseline svg {
+  display: block;
+  width: 100%;
+  height: 10px;
+}
+
+.hero-baseline .baseline-dotted {
+  stroke: var(--pencil-gray);
+  stroke-width: 2;
+  stroke-dasharray: 1 7;
+  stroke-linecap: round;
+  fill: none;
+  opacity: 1;
+  transition: opacity 1.1s ease 0.4s;
+}
+
+.hero-baseline .baseline-solid {
+  stroke: var(--pen-red);
+  stroke-width: 3;
+  stroke-linecap: round;
+  fill: none;
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+  transition: stroke-dashoffset 1.1s ease 0.4s;
+}
+
+.hero-baseline.drawn .baseline-dotted {
+  opacity: 0;
+}
+
+.hero-baseline.drawn .baseline-solid {
+  stroke-dashoffset: 0;
 }
 
 .hero-sub {
-  color: var(--color-text-muted);
+  color: var(--pencil-gray);
   font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem);
+}
+
+.hero-media .placeholder-illustration rect {
+  fill: var(--paper-alt);
 }
 
 /* Quick facts */
 .quick-facts {
   padding-block: var(--space-5);
+  border-block: 2px dotted var(--paper-alt);
 }
 
 .quick-facts-grid {
@@ -276,18 +344,22 @@ a {
 .fact strong {
   display: block;
   font-size: 1.4rem;
-  color: var(--color-primary);
+  color: var(--ink);
+  font-family: var(--font-display-en);
+}
+
+:root[lang="ar"] .fact strong {
+  font-family: var(--font-display-ar);
 }
 
 .fact span {
-  color: var(--color-text-muted);
+  color: var(--pencil-gray);
   font-size: 0.9rem;
 }
 
 /* About */
 .about {
   padding-block: var(--space-6);
-  background: var(--color-surface-alt);
 }
 
 .about-inner {
@@ -295,9 +367,31 @@ a {
   text-align: center;
 }
 
-/* Programs */
+/* Programs — the four stages are a real sequence, so a drawn
+   connecting path is a justified (not decorative) device. */
 .programs {
   padding-block: var(--space-6);
+  background: var(--paper-alt);
+}
+
+.programs-path {
+  max-width: 900px;
+  margin: 0 auto var(--space-4);
+  display: block;
+}
+
+.programs-path path {
+  fill: none;
+  stroke: var(--chalk-teal);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  transition: stroke-dashoffset 1.4s ease;
+}
+
+.programs-path.drawn path {
+  stroke-dashoffset: 0;
 }
 
 .card-grid {
@@ -307,29 +401,50 @@ a {
 }
 
 .card {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  position: relative;
+  border: 1px solid var(--paper-alt);
+  border-radius: 4px;
   padding: var(--space-4);
-  background: linear-gradient(160deg, var(--color-surface), var(--color-surface-alt));
+  background: var(--paper);
   box-shadow: var(--shadow-soft);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  /* folded top-right (or top-left in RTL) corner — "page" material */
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
 }
 
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lifted);
+:root[dir="rtl"] .card {
+  clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%, 0 22px);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  width: 22px;
+  height: 22px;
+  background: var(--paper-alt);
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+:root[dir="rtl"] .card::after {
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.card h3 {
+  font-size: 1.2rem;
 }
 
 .card-meta {
-  color: var(--color-primary);
-  font-weight: 600;
-  font-size: 0.9rem;
+  color: var(--pen-red-text);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 /* Why us */
 .why-us {
   padding-block: var(--space-6);
-  background: var(--color-surface-alt);
 }
 
 .feature-grid {
@@ -339,33 +454,34 @@ a {
 }
 
 .feature {
-  text-align: center;
-  padding: var(--space-4);
-  border-radius: var(--radius);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-soft);
+  text-align: start;
 }
 
 .feature-icon {
-  font-size: 2rem;
+  font-size: 1.5rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 3rem;
-  height: 3rem;
+  width: 2.5rem;
+  height: 2.5rem;
   margin-bottom: var(--space-2);
+  border: 2px solid var(--ink);
   border-radius: 50%;
-  background: var(--color-sage-soft);
+}
+
+.feature h3 {
+  font-size: 1.1rem;
 }
 
 /* Gallery */
 .gallery {
   padding-block: var(--space-6);
   text-align: center;
+  background: var(--paper-alt);
 }
 
 .placeholder-note {
-  color: var(--color-text-muted);
+  color: var(--pencil-gray);
   font-size: 0.9rem;
 }
 
@@ -378,19 +494,18 @@ a {
 
 .gallery-item {
   aspect-ratio: 4 / 3;
-  border-radius: 40% 60% 55% 45% / 45% 40% 60% 55%;
-  background: var(--color-primary-soft);
-  box-shadow: var(--shadow-soft);
+  border-radius: 4px;
+  background: var(--paper);
+  border: 2px dotted var(--chalk-teal);
 }
 
-.gallery-item.ph-2, .gallery-item.ph-5 { background: var(--color-accent-soft); }
-.gallery-item.ph-3, .gallery-item.ph-6 { background: var(--color-sage-soft); }
+.gallery-item.ph-2, .gallery-item.ph-5 { border-color: var(--pen-red); }
+.gallery-item.ph-3, .gallery-item.ph-6 { border-color: var(--ink); }
 
-/* Testimonials (promoted: appears right after Hero, leads with community/warmth) */
+/* Testimonials — styled as marginalia: a teacher's handwritten note
+   in the margin of the book, not a generic quote card. */
 .testimonials {
   padding-block: var(--space-6);
-  background: var(--color-surface);
-  text-align: center;
 }
 
 .testimonial-track {
@@ -398,10 +513,13 @@ a {
   margin-inline: auto;
   position: relative;
   min-height: 8rem;
-  padding: var(--space-4);
-  border-radius: var(--radius);
-  background: var(--color-surface-alt);
-  box-shadow: var(--shadow-soft);
+  padding-inline-start: var(--space-4);
+  border-inline-start: 3px solid var(--pen-red);
+  text-align: start;
+}
+
+:root[dir="rtl"] .testimonial-track {
+  padding-inline-start: var(--space-4);
 }
 
 .testimonial {
@@ -416,41 +534,53 @@ a {
 }
 
 .testimonial p {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
+  font-family: var(--font-display-en);
+  font-style: italic;
+}
+
+:root[lang="ar"] .testimonial p {
+  font-family: var(--font-display-ar);
+  font-style: normal;
 }
 
 .testimonial cite {
-  color: var(--color-text-muted);
+  color: var(--pen-red-text);
   font-style: normal;
+  font-weight: 700;
   display: block;
   margin-top: var(--space-2);
+  font-size: 0.9rem;
 }
 
 .testimonial-dots {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--space-2);
   margin-top: var(--space-3);
+  padding-inline-start: var(--space-4);
 }
 
 .testimonial-dots button {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  border: none;
-  background: var(--color-border);
+  border: 2px solid var(--pencil-gray);
+  background: transparent;
   cursor: pointer;
   padding: 0;
 }
 
 .testimonial-dots button.active {
-  background: var(--color-primary);
+  background: var(--pen-red);
+  border-color: var(--pen-red);
 }
 
 /* Register */
 .register {
   padding-block: var(--space-6);
   text-align: center;
+  background: var(--paper-alt);
 }
 
 .register-inner {
@@ -482,22 +612,21 @@ label {
 
 input, textarea {
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
   font-family: inherit;
   font-size: 1rem;
-  background: var(--color-surface);
-  box-shadow: inset 0 1px 2px rgba(43, 38, 33, 0.05);
+  background: var(--paper);
 }
 
 input:focus, textarea:focus {
-  outline: 2px solid var(--color-primary);
+  outline: 3px solid var(--pen-red);
   outline-offset: 1px;
 }
 
 .field-error {
   display: none;
-  color: var(--color-error);
+  color: var(--error);
   font-size: 0.85rem;
 }
 
@@ -506,7 +635,7 @@ input:focus, textarea:focus {
 }
 
 .form-row.has-error input {
-  border-color: var(--color-error);
+  border-color: var(--error);
 }
 
 #registration-form .btn {
@@ -517,8 +646,9 @@ input:focus, textarea:focus {
 .form-confirmation {
   grid-column: 1 / -1;
   display: none;
-  background: var(--color-primary-soft);
-  border-radius: 10px;
+  background: var(--paper);
+  border: 2px dotted var(--chalk-teal);
+  border-radius: 4px;
   padding: var(--space-3);
   text-align: center;
 }
@@ -530,7 +660,6 @@ input:focus, textarea:focus {
 /* Contact */
 .contact {
   padding-block: var(--space-6);
-  background: var(--color-surface-alt);
 }
 
 .contact-inner {
@@ -550,14 +679,14 @@ input:focus, textarea:focus {
 .contact-map iframe {
   width: 100%;
   height: 280px;
-  border: 0;
-  border-radius: var(--radius);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
 }
 
 /* Footer */
 .site-footer {
-  background: var(--color-primary-dark);
-  color: #fff;
+  background: var(--ink);
+  color: var(--paper);
   padding-block: var(--space-5);
 }
 
@@ -576,13 +705,18 @@ input:focus, textarea:focus {
   font-weight: 700;
 }
 
+.footer-brand .logo-mark {
+  background: var(--paper);
+  color: var(--ink);
+}
+
 .footer-nav {
   display: flex;
   gap: var(--space-3);
 }
 
 .footer-nav a {
-  color: #fff;
+  color: var(--paper);
   text-decoration: none;
   opacity: 0.85;
 }
@@ -606,8 +740,8 @@ input:focus, textarea:focus {
     position: absolute;
     inset-inline: 0;
     top: 100%;
-    background: var(--color-surface);
-    border-bottom: 1px solid var(--color-border);
+    background: var(--paper);
+    border-bottom: 2px dotted var(--paper-alt);
     flex-direction: column;
     align-items: stretch;
     padding: var(--space-3) var(--space-4);
@@ -632,12 +766,6 @@ input:focus, textarea:focus {
   .quick-facts-grid {
     grid-template-columns: 1fr;
   }
-
-  .hero::before,
-  .hero::after {
-    width: 180px;
-    height: 180px;
-  }
 }
 
 @media (max-width: 380px) {
@@ -652,27 +780,23 @@ input:focus, textarea:focus {
   }
 }
 
-/* Scroll-reveal: content is fully visible without JS/before observation —
-   only opacity/transform are gated, never display/visibility. */
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-
-.reveal.revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
+  .hero-baseline .baseline-dotted,
+  .hero-baseline .baseline-solid,
+  .programs-path path {
     transition: none;
   }
 
-  .card:hover,
+  .hero-baseline .baseline-dotted {
+    opacity: 0;
+  }
+
+  .hero-baseline .baseline-solid,
+  .programs-path.drawn path,
+  .programs-path path {
+    stroke-dashoffset: 0;
+  }
+
   .btn-primary:hover {
     transform: none;
   }

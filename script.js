@@ -13,9 +13,9 @@
       "nav.testimonials": "آراء أولياء الأمور",
       "nav.register": "سجل اهتمامك",
       "nav.contact": "تواصل معنا",
-      "hero.eyebrow": "حضانة — ثانوية",
-      "hero.title": "مستقبل ابنك يبدأ من هنا",
-      "hero.subtitle": "تعليم ثنائي اللغة في بيئة آمنة ومحبة، يجمع بين القيم الأصيلة والتطور المستمر.",
+      "hero.eyebrow": "حضانة — ثانوية · الشيخ زايد",
+      "hero.title": "من أول حرف، إلى أول قصة",
+      "hero.subtitle": "قبل أن تصبح كلمة، كانت خطًا مترددًا يتبع نقاطًا. في جلوريز، نرافق كل طفل في هذه الرحلة بالعربية والإنجليزية معًا، خطوة بخطوة، حتى يكتب قصته الخاصة.",
       "hero.cta": "سجلي اهتمامك الآن",
       "facts.founded.value": "2016",
       "facts.founded.label": "تأسست عام",
@@ -23,44 +23,44 @@
       "facts.stages.label": "المراحل الدراسية",
       "facts.location.value": "الشيخ زايد، 6 أكتوبر",
       "facts.location.label": "الموقع",
-      "about.title": "من نحن",
-      "about.body": "تمنح مدرسة جلوريز للغات أبناءكم المعرفة والمهارات والفهم الذي يمكّنهم من أن يكونوا أعضاء ناجحين ومتكاملين في عالم متنوع الثقافات ودائم التغيّر. يقوم على تنفيذ برامجنا فريق من المعلمين المؤهلين المتميزين في مجالاتهم.",
-      "programs.title": "المراحل الدراسية",
+      "about.title": "مدرسة تُقرأ في اتجاهين",
+      "about.body": "في جلوريز، كل يوم دراسي يُكتب بلغتين: العربية بحروفها المتصلة، والإنجليزية بحروفها المنفصلة. لسنا مدرسة تُدرّس لغة إنجليزية إضافية، بل مدرسة تعيش يومها بلغتين منذ الحضانة وحتى الثانوية، بإشراف معلمين متخصصين في كل مرحلة عمرية.",
+      "programs.title": "رحلة أربع مراحل",
       "programs.kg.title": "الحضانة",
-      "programs.kg.ages": "من 4 إلى 5 سنوات",
-      "programs.kg.body": "بيئة دافئة وآمنة تنمّي حواس الطفل ومهاراته اللغوية والاجتماعية من خلال اللعب الموجّه.",
+      "programs.kg.ages": "01 · من 4 إلى 5 سنوات",
+      "programs.kg.body": "يوم مليء باللعب الموجّه، حيث تصبح الكلمة الأولى بالعربية والإنجليزية أغنية قبل أن تصبح حرفًا.",
       "programs.primary.title": "المرحلة الابتدائية",
-      "programs.primary.ages": "من 6 إلى 11 سنة",
-      "programs.primary.body": "أساس أكاديمي قوي في اللغتين العربية والإنجليزية، مع أنشطة تفاعلية تبني الثقة بالنفس.",
+      "programs.primary.ages": "02 · من 6 إلى 11 سنة",
+      "programs.primary.body": "من تتبّع النقاط إلى كتابة الجملة الأولى بثقة، في الصفين معًا: العربي والإنجليزي.",
       "programs.prep.title": "المرحلة الإعدادية",
-      "programs.prep.ages": "من 12 إلى 14 سنة",
-      "programs.prep.body": "تعميق المهارات الأكاديمية واللغوية، وتشجيع الاستقلالية والتفكير النقدي.",
+      "programs.prep.ages": "03 · من 12 إلى 14 سنة",
+      "programs.prep.body": "الطالب يبدأ يكتب رأيه لا فقط إجابته، بمشروعات ونقاشات تُدار باللغتين.",
       "programs.secondary.title": "المرحلة الثانوية",
-      "programs.secondary.ages": "من 15 إلى 17 سنة",
-      "programs.secondary.body": "إعداد الطلاب للجامعة والحياة العملية بثقة ومهارات لغوية وقيادية متقدمة.",
-      "whyUs.title": "لماذا تختارين مدرسة جلوريز؟",
-      "whyUs.teachers.title": "معلمون مؤهلون",
-      "whyUs.teachers.body": "فريق تدريس متميز ومدرّب باستمرار لضمان أفضل تجربة تعليمية.",
-      "whyUs.safety.title": "أمان وفصول صغيرة",
-      "whyUs.safety.body": "بيئة آمنة ومراقبة، وفصول صغيرة تتيح اهتمامًا فرديًا بكل طالب.",
-      "whyUs.bilingual.title": "منهج ثنائي اللغة",
-      "whyUs.bilingual.body": "تعليم يجمع بين إتقان اللغة العربية وثراء اللغة الإنجليزية يوميًا.",
-      "whyUs.activities.title": "أنشطة إثرائية",
-      "whyUs.activities.body": "فعاليات ويوم اللغة الإنجليزية وأنشطة تفاعلية تبني الثقة والمهارات.",
-      "whyUs.communication.title": "تواصل مستمر مع الأهل",
-      "whyUs.communication.body": "تحديثات دورية عن تقدّم ابنك أكاديميًا وسلوكيًا.",
-      "gallery.title": "معرض الصور",
+      "programs.secondary.ages": "04 · من 15 إلى 17 سنة",
+      "programs.secondary.body": "إعداد فعلي لمقابلات الجامعة وامتحاناتها الدولية، لا حفظ نظري للقواعد.",
+      "whyUs.title": "ما الذي يجعلنا مختلفين فعلاً",
+      "whyUs.teachers.title": "مدرسة واحدة، من الحضانة للثانوية",
+      "whyUs.teachers.body": "معلمو المراحل المختلفة يجتمعون كل فصل دراسي لتوحيد الأسلوب، فلا يشعر الطالب بأنه انتقل إلى مدرسة أخرى كل عام.",
+      "whyUs.safety.title": "فصول لا تتجاوز عدد أصابع اليدين مضاعفًا",
+      "whyUs.safety.body": "حجم الفصل مصمم عمدًا ليسمح للمعلم بمتابعة كل طالب بالاسم، لا برقم في كشف الحضور.",
+      "whyUs.bilingual.title": "لغتان في نفس الحصة، لا حصتان منفصلتان",
+      "whyUs.bilingual.body": "الرياضيات والعلوم تُدرّس أحيانًا بالإنجليزية وأحيانًا بالعربية، فيتعلم الطالب أن يفكر باللغتين لا أن يترجم بينهما.",
+      "whyUs.activities.title": "يوم اللغة الإنجليزية كل فصل دراسي",
+      "whyUs.activities.body": "مسرحيات وعروض ومسابقات يقودها الطلاب أنفسهم بالإنجليزية، لا عرض يشاهده الأهل فقط.",
+      "whyUs.communication.title": "تقرير أسبوعي، لا تقرير آخر الفصل فقط",
+      "whyUs.communication.body": "تعرفين كيف كان أسبوع ابنك أكاديميًا وسلوكيًا، لا أن تفاجئي بالتقرير النهائي.",
+      "gallery.title": "من دفاتر الفصل",
       "gallery.note": "صور توضيحية مؤقتة — سيتم استبدالها بصور حقيقية من المدرسة.",
-      "testimonials.title": "آراء أولياء الأمور",
+      "testimonials.title": "هوامش من دفتر أولياء الأمور",
       "testimonials.note": "آراء توضيحية مؤقتة.",
-      "testimonials.q1.body": "\"ابني أصبح أكثر ثقة بنفسه ومستواه في اللغة الإنجليزية تحسّن بشكل ملحوظ خلال عام واحد فقط.\"",
+      "testimonials.q1.body": "\"في بداية العام كان يخلط بين الحروف العربية والإنجليزية عند الكتابة. بعد فصل دراسي واحد، صار يميّز بينهما بثقة تامة.\"",
       "testimonials.q1.author": "— والدة طالب في المرحلة الابتدائية",
-      "testimonials.q2.body": "\"فريق المدرسة متعاون جدًا ويتواصل معنا بانتظام. أشعر بالاطمئنان التام على ابنتي.\"",
+      "testimonials.q2.body": "\"أول مرة أتلقى فيها ملاحظة أسبوعية حقيقية عن ابنتي، لا رسالة عامة تُرسل لكل الأهل.\"",
       "testimonials.q2.author": "— والدة طالبة في الحضانة",
-      "testimonials.q3.body": "\"بيئة دافئة وآمنة، ومعلمون يهتمون فعلاً بكل طفل على حدة.\"",
+      "testimonials.q3.body": "\"لاحظت أن ابني بدأ يحكي لي عن حصة العلوم بالإنجليزية دون أن أطلب منه ذلك. هذا وحده أقنعني بصحة القرار.\"",
       "testimonials.q3.author": "— ولي أمر في المرحلة الإعدادية",
-      "register.title": "سجلي اهتمامك",
-      "register.subtitle": "أرسلي بياناتك وسنتواصل معك في أقرب وقت.",
+      "register.title": "اكتبي أول سطر في ملفه",
+      "register.subtitle": "أرسلي بياناتك، وسيتواصل معك فريق القبول خلال يومي عمل.",
       "register.form.parentName": "اسم ولي الأمر",
       "register.form.childName": "اسم الطفل",
       "register.form.childGrade": "عمر / صف الطفل",
@@ -89,9 +89,9 @@
       "nav.testimonials": "Testimonials",
       "nav.register": "Register Interest",
       "nav.contact": "Contact",
-      "hero.eyebrow": "Kindergarten — Secondary",
-      "hero.title": "Your child's future starts here",
-      "hero.subtitle": "Bilingual education in a safe, caring environment that blends strong values with continuous growth.",
+      "hero.eyebrow": "Kindergarten — Secondary · Sheikh Zayed",
+      "hero.title": "From the first letter to the first story",
+      "hero.subtitle": "Before it's a word, it's a wobbly line tracing a dot. At Glories, we walk that path with every child in Arabic and English together, one line at a time, until they're writing their own story.",
       "hero.cta": "Register Your Interest",
       "facts.founded.value": "2016",
       "facts.founded.label": "Founded",
@@ -99,44 +99,44 @@
       "facts.stages.label": "Stages",
       "facts.location.value": "Sheikh Zayed, 6th October",
       "facts.location.label": "Location",
-      "about.title": "About Us",
-      "about.body": "Glories Language School provides children with the knowledge, skills and understanding that empower them to be well-rounded, successful members of an ever-changing, culturally diverse world community. Our programs are carried out by a team of professional, qualified teachers who are unique in their fields of expertise.",
-      "programs.title": "Programs",
+      "about.title": "A school that reads in two directions",
+      "about.body": "At Glories, every school day is written in two languages: Arabic, right to left, and English, left to right. We're not a school that bolts on an English class — we're a school that lives bilingually from Kindergarten through Secondary, with teachers trained specifically for each age group.",
+      "programs.title": "A four-stage journey",
       "programs.kg.title": "Kindergarten",
-      "programs.kg.ages": "Ages 4–5",
-      "programs.kg.body": "A warm, safe environment that nurtures a child's senses and language and social skills through guided play.",
+      "programs.kg.ages": "01 · Ages 4–5",
+      "programs.kg.body": "A day built around guided play, where the first word — in Arabic and English — is a song before it's a letter.",
       "programs.primary.title": "Primary",
-      "programs.primary.ages": "Ages 6–11",
-      "programs.primary.body": "A strong academic foundation in both Arabic and English, with interactive activities that build confidence.",
+      "programs.primary.ages": "02 · Ages 6–11",
+      "programs.primary.body": "From tracing dots to writing a first confident sentence, in both scripts, Arabic and English, side by side.",
       "programs.prep.title": "Preparatory",
-      "programs.prep.ages": "Ages 12–14",
-      "programs.prep.body": "Deepening academic and language skills while encouraging independence and critical thinking.",
+      "programs.prep.ages": "03 · Ages 12–14",
+      "programs.prep.body": "Students start writing their opinion, not just the answer — through projects and debates run in both languages.",
       "programs.secondary.title": "Secondary",
-      "programs.secondary.ages": "Ages 15–17",
-      "programs.secondary.body": "Preparing students for university and life with confidence, language mastery, and leadership skills.",
-      "whyUs.title": "Why Choose Glories?",
-      "whyUs.teachers.title": "Qualified Teachers",
-      "whyUs.teachers.body": "A distinguished teaching team, continuously trained to ensure the best learning experience.",
-      "whyUs.safety.title": "Safety & Small Classes",
-      "whyUs.safety.body": "A safe, supervised environment with small class sizes for individual attention to every student.",
-      "whyUs.bilingual.title": "Bilingual Curriculum",
-      "whyUs.bilingual.body": "Education that blends Arabic mastery with rich, everyday English exposure.",
-      "whyUs.activities.title": "Enrichment Activities",
-      "whyUs.activities.body": "English Language Day events and interactive activities that build confidence and skills.",
-      "whyUs.communication.title": "Ongoing Parent Communication",
-      "whyUs.communication.body": "Regular updates on your child's academic and behavioral progress.",
-      "gallery.title": "Gallery",
+      "programs.secondary.ages": "04 · Ages 15–17",
+      "programs.secondary.body": "Real preparation for university interviews and international exams, not rote grammar drills.",
+      "whyUs.title": "What actually makes us different",
+      "whyUs.teachers.title": "One school, Kindergarten through Secondary",
+      "whyUs.teachers.body": "Teachers across every stage meet each term to align their approach, so a student never feels like they've switched schools each year.",
+      "whyUs.safety.title": "Classes small enough to know every name",
+      "whyUs.safety.body": "Class size is kept deliberately small so a teacher tracks each student by name, not a number on an attendance sheet.",
+      "whyUs.bilingual.title": "Two languages in one lesson, not two separate lessons",
+      "whyUs.bilingual.body": "Math and science are taught in English some days, Arabic on others — students learn to think in both, not translate between them.",
+      "whyUs.activities.title": "An English Language Day every term",
+      "whyUs.activities.body": "Plays, presentations, and competitions led by the students themselves in English — not a show for parents to watch.",
+      "whyUs.communication.title": "A weekly note, not just an end-of-term report",
+      "whyUs.communication.body": "You know how your child's week went academically and socially — you're never surprised by the final report.",
+      "gallery.title": "From the class notebooks",
       "gallery.note": "Placeholder images — will be replaced with real school photos.",
-      "testimonials.title": "Parent Testimonials",
+      "testimonials.title": "Margin notes from parents",
       "testimonials.note": "Placeholder testimonials.",
-      "testimonials.q1.body": "\"My son is so much more confident now, and his English improved noticeably in just one year.\"",
+      "testimonials.q1.body": "\"At the start of the year he mixed up Arabic and English letters when writing. One term later, he tells them apart without hesitation.\"",
       "testimonials.q1.author": "— Mother of a Primary student",
-      "testimonials.q2.body": "\"The school team is so responsive and communicates with us regularly. I feel completely at ease about my daughter.\"",
+      "testimonials.q2.body": "\"It's the first time I've gotten a real weekly note about my daughter, not a generic message sent to every parent.\"",
       "testimonials.q2.author": "— Mother of a Kindergarten student",
-      "testimonials.q3.body": "\"A warm, safe environment, and teachers who genuinely care about each child individually.\"",
+      "testimonials.q3.body": "\"I noticed my son started telling me about his English science class without being asked. That alone convinced me we made the right choice.\"",
       "testimonials.q3.author": "— Parent of a Preparatory student",
-      "register.title": "Register Your Interest",
-      "register.subtitle": "Send us your details and we'll get in touch soon.",
+      "register.title": "Write the first line of his file",
+      "register.subtitle": "Send us your details, and the admissions team will reach out within two working days.",
       "register.form.parentName": "Parent Name",
       "register.form.childName": "Child Name",
       "register.form.childGrade": "Child Age / Grade",
@@ -307,16 +307,24 @@
     });
   }
 
-  function initScrollReveal() {
-    var targets = document.querySelectorAll(".reveal");
-    if (targets.length === 0) return;
+  // Signature element: the hero headline's baseline draws from a dotted
+  // "tracing" line into a solid stroke once, on load.
+  function initHeroBaseline() {
+    var el = document.getElementById("hero-baseline");
+    if (!el) return;
+    requestAnimationFrame(function () {
+      el.classList.add("drawn");
+    });
+  }
+
+  // The programs path (KG -> Primary -> Prep -> Secondary) draws in once
+  // as it enters the viewport — a real sequence, not decoration.
+  function initProgramsPath() {
+    var el = document.getElementById("programs-path");
+    if (!el) return;
 
     if (!("IntersectionObserver" in window)) {
-      // No IntersectionObserver support — content is already visible via the
-      // CSS default (.reveal only animates entrance, never gates visibility).
-      targets.forEach(function (el) {
-        el.classList.add("revealed");
-      });
+      el.classList.add("drawn");
       return;
     }
 
@@ -324,17 +332,14 @@
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add("revealed");
+            entry.target.classList.add("drawn");
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.15 }
+      { threshold: 0.4 }
     );
-
-    targets.forEach(function (el) {
-      observer.observe(el);
-    });
+    observer.observe(el);
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -342,6 +347,7 @@
     initMobileNav();
     initTestimonialCarousel();
     initRegistrationForm();
-    initScrollReveal();
+    initHeroBaseline();
+    initProgramsPath();
   });
 })();
