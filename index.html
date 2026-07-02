@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="meta.title">مدرسة جلوريز للغات</title>
   <meta name="description" data-i18n-attr="content" data-i18n="meta.description" content="مدرسة جلوريز للغات - الشيخ زايد، السادس من أكتوبر">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -45,41 +48,30 @@
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-text">
-          <p class="eyebrow" data-i18n="hero.eyebrow">حضانة &mdash; ثانوية</p>
-          <h1 data-i18n="hero.title">مستقبل ابنك يبدأ من هنا</h1>
-          <p class="hero-sub" data-i18n="hero.subtitle">تعليم ثنائي اللغة في بيئة آمنة ومحبة، يجمع بين القيم الأصيلة والتطور المستمر.</p>
+          <p class="eyebrow" data-i18n="hero.eyebrow">حضانة &mdash; ثانوية · الشيخ زايد</p>
+
+          <div class="hero-baseline" id="hero-baseline">
+            <h1 class="font-display" data-i18n="hero.title">من أول حرف، إلى أول قصة</h1>
+            <svg viewBox="0 0 340 10" preserveAspectRatio="none" aria-hidden="true">
+              <line class="baseline-dotted" x1="2" y1="6" x2="338" y2="6"/>
+              <line class="baseline-solid" x1="2" y1="6" x2="338" y2="6"/>
+            </svg>
+          </div>
+
+          <p class="hero-sub" data-i18n="hero.subtitle">قبل أن تصبح كلمة، كانت خطًا مترددًا يتبع نقاطًا. في جلوريز، نرافق كل طفل في هذه الرحلة بالعربية والإنجليزية معًا، خطوة بخطوة، حتى يكتب قصته الخاصة.</p>
           <a href="#register" class="btn btn-primary" data-i18n="hero.cta">سجلي اهتمامك الآن</a>
         </div>
         <div class="hero-media" aria-hidden="true">
           <svg viewBox="0 0 400 320" class="placeholder-illustration">
-            <rect width="400" height="320" rx="24" fill="var(--color-surface-alt)"/>
-            <circle cx="120" cy="140" r="55" fill="var(--color-accent-soft)"/>
-            <circle cx="270" cy="180" r="75" fill="var(--color-primary-soft)"/>
-            <text x="200" y="165" text-anchor="middle" font-size="18" fill="var(--color-text-muted)" font-family="sans-serif">GLS</text>
+            <rect width="400" height="320" rx="8" fill="var(--paper-alt)"/>
+            <line x1="40" y1="80" x2="360" y2="80" stroke="var(--chalk-teal)" stroke-width="1" stroke-dasharray="2 6"/>
+            <line x1="40" y1="140" x2="360" y2="140" stroke="var(--chalk-teal)" stroke-width="1" stroke-dasharray="2 6"/>
+            <line x1="40" y1="200" x2="360" y2="200" stroke="var(--chalk-teal)" stroke-width="1" stroke-dasharray="2 6"/>
+            <line x1="40" y1="260" x2="360" y2="260" stroke="var(--chalk-teal)" stroke-width="1" stroke-dasharray="2 6"/>
+            <path d="M60 160 C 90 100, 140 220, 170 150 S 250 90, 300 150" fill="none" stroke="var(--pen-red)" stroke-width="3" stroke-linecap="round"/>
+            <text x="200" y="290" text-anchor="middle" font-size="16" fill="var(--pencil-gray)" font-family="Georgia, serif">GLS</text>
           </svg>
         </div>
-      </div>
-    </section>
-
-    <section id="testimonials" class="testimonials reveal">
-      <div class="container">
-        <h2 data-i18n="testimonials.title">آراء أولياء الأمور</h2>
-        <p class="placeholder-note" data-i18n="testimonials.note">آراء توضيحية مؤقتة.</p>
-        <div class="testimonial-track" id="testimonial-track">
-          <blockquote class="testimonial active">
-            <p data-i18n="testimonials.q1.body">"ابني أصبح أكثر ثقة بنفسه ومستواه في اللغة الإنجليزية تحسّن بشكل ملحوظ خلال عام واحد فقط."</p>
-            <cite data-i18n="testimonials.q1.author">&mdash; والدة طالب في المرحلة الابتدائية</cite>
-          </blockquote>
-          <blockquote class="testimonial">
-            <p data-i18n="testimonials.q2.body">"فريق المدرسة متعاون جدًا ويتواصل معنا بانتظام. أشعر بالاطمئنان التام على ابنتي."</p>
-            <cite data-i18n="testimonials.q2.author">&mdash; والدة طالبة في الحضانة</cite>
-          </blockquote>
-          <blockquote class="testimonial">
-            <p data-i18n="testimonials.q3.body">"بيئة دافئة وآمنة، ومعلمون يهتمون فعلاً بكل طفل على حدة."</p>
-            <cite data-i18n="testimonials.q3.author">&mdash; ولي أمر في المرحلة الإعدادية</cite>
-          </blockquote>
-        </div>
-        <div class="testimonial-dots" id="testimonial-dots"></div>
       </div>
     </section>
 
@@ -100,77 +92,80 @@
       </div>
     </section>
 
-    <section id="about" class="about reveal">
+    <section id="about" class="about">
       <div class="container about-inner">
-        <h2 data-i18n="about.title">من نحن</h2>
-        <p data-i18n="about.body">تمنح مدرسة جلوريز للغات أبناءكم المعرفة والمهارات والفهم الذي يمكّنهم من أن يكونوا أعضاء ناجحين ومتكاملين في عالم متنوع الثقافات ودائم التغيّر. يقوم على تنفيذ برامجنا فريق من المعلمين المؤهلين المتميزين في مجالاتهم.</p>
+        <h2 class="font-display" data-i18n="about.title">مدرسة تُقرأ في اتجاهين</h2>
+        <p data-i18n="about.body">في جلوريز، كل يوم دراسي يُكتب بلغتين: العربية بحروفها المتصلة، والإنجليزية بحروفها المنفصلة. لسنا مدرسة تُدرّس لغة إنجليزية إضافية، بل مدرسة تعيش يومها بلغتين منذ الحضانة وحتى الثانوية، بإشراف معلمين متخصصين في كل مرحلة عمرية.</p>
       </div>
     </section>
 
-    <section id="programs" class="programs reveal">
+    <section id="programs" class="programs">
       <div class="container">
-        <h2 data-i18n="programs.title">المراحل الدراسية</h2>
+        <h2 class="font-display" data-i18n="programs.title">رحلة أربع مراحل</h2>
+        <svg class="programs-path" id="programs-path" viewBox="0 0 900 60" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M40 30 C 200 -10, 300 70, 460 30 S 700 -10, 860 30" />
+        </svg>
         <div class="card-grid">
           <article class="card">
+            <p class="card-meta" data-i18n="programs.kg.ages">01 &middot; من 4 إلى 5 سنوات</p>
             <h3 data-i18n="programs.kg.title">الحضانة</h3>
-            <p class="card-meta" data-i18n="programs.kg.ages">من 4 إلى 5 سنوات</p>
-            <p data-i18n="programs.kg.body">بيئة دافئة وآمنة تنمّي حواس الطفل ومهاراته اللغوية والاجتماعية من خلال اللعب الموجّه.</p>
+            <p data-i18n="programs.kg.body">يوم مليء باللعب الموجّه، حيث تصبح الكلمة الأولى بالعربية والإنجليزية أغنية قبل أن تصبح حرفًا.</p>
           </article>
           <article class="card">
+            <p class="card-meta" data-i18n="programs.primary.ages">02 &middot; من 6 إلى 11 سنة</p>
             <h3 data-i18n="programs.primary.title">المرحلة الابتدائية</h3>
-            <p class="card-meta" data-i18n="programs.primary.ages">من 6 إلى 11 سنة</p>
-            <p data-i18n="programs.primary.body">أساس أكاديمي قوي في اللغتين العربية والإنجليزية، مع أنشطة تفاعلية تبني الثقة بالنفس.</p>
+            <p data-i18n="programs.primary.body">من تتبّع النقاط إلى كتابة الجملة الأولى بثقة، في الصفين معًا: العربي والإنجليزي.</p>
           </article>
           <article class="card">
+            <p class="card-meta" data-i18n="programs.prep.ages">03 &middot; من 12 إلى 14 سنة</p>
             <h3 data-i18n="programs.prep.title">المرحلة الإعدادية</h3>
-            <p class="card-meta" data-i18n="programs.prep.ages">من 12 إلى 14 سنة</p>
-            <p data-i18n="programs.prep.body">تعميق المهارات الأكاديمية واللغوية، وتشجيع الاستقلالية والتفكير النقدي.</p>
+            <p data-i18n="programs.prep.body">الطالب يبدأ يكتب رأيه لا فقط إجابته، بمشروعات ونقاشات تُدار باللغتين.</p>
           </article>
           <article class="card">
+            <p class="card-meta" data-i18n="programs.secondary.ages">04 &middot; من 15 إلى 17 سنة</p>
             <h3 data-i18n="programs.secondary.title">المرحلة الثانوية</h3>
-            <p class="card-meta" data-i18n="programs.secondary.ages">من 15 إلى 17 سنة</p>
-            <p data-i18n="programs.secondary.body">إعداد الطلاب للجامعة والحياة العملية بثقة ومهارات لغوية وقيادية متقدمة.</p>
+            <p data-i18n="programs.secondary.body">إعداد فعلي لمقابلات الجامعة وامتحاناتها الدولية، لا حفظ نظري للقواعد.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="why-us" class="why-us reveal">
+    <section id="why-us" class="why-us">
       <div class="container">
-        <h2 data-i18n="whyUs.title">لماذا تختارين مدرسة جلوريز؟</h2>
+        <h2 class="font-display" data-i18n="whyUs.title">ما الذي يجعلنا مختلفين فعلاً</h2>
         <div class="feature-grid">
           <div class="feature">
-            <span class="feature-icon" aria-hidden="true">🎓</span>
-            <h3 data-i18n="whyUs.teachers.title">معلمون مؤهلون</h3>
-            <p data-i18n="whyUs.teachers.body">فريق تدريس متميز ومدرّب باستمرار لضمان أفضل تجربة تعليمية.</p>
+            <span class="feature-icon" aria-hidden="true">✎</span>
+            <h3 data-i18n="whyUs.teachers.title">مدرسة واحدة، من الحضانة للثانوية</h3>
+            <p data-i18n="whyUs.teachers.body">معلمو المراحل المختلفة يجتمعون كل فصل دراسي لتوحيد الأسلوب، فلا يشعر الطالب بأنه انتقل إلى مدرسة أخرى كل عام.</p>
           </div>
           <div class="feature">
-            <span class="feature-icon" aria-hidden="true">🛡️</span>
-            <h3 data-i18n="whyUs.safety.title">أمان وفصول صغيرة</h3>
-            <p data-i18n="whyUs.safety.body">بيئة آمنة ومراقبة، وفصول صغيرة تتيح اهتمامًا فرديًا بكل طالب.</p>
+            <span class="feature-icon" aria-hidden="true">✓</span>
+            <h3 data-i18n="whyUs.safety.title">فصول لا تتجاوز عدد أصابع اليدين مضاعفًا</h3>
+            <p data-i18n="whyUs.safety.body">حجم الفصل مصمم عمدًا ليسمح للمعلم بمتابعة كل طالب بالاسم، لا برقم في كشف الحضور.</p>
           </div>
           <div class="feature">
-            <span class="feature-icon" aria-hidden="true">🗣️</span>
-            <h3 data-i18n="whyUs.bilingual.title">منهج ثنائي اللغة</h3>
-            <p data-i18n="whyUs.bilingual.body">تعليم يجمع بين إتقان اللغة العربية وثراء اللغة الإنجليزية يوميًا.</p>
+            <span class="feature-icon" aria-hidden="true">🖋</span>
+            <h3 data-i18n="whyUs.bilingual.title">لغتان في نفس الحصة، لا حصتان منفصلتان</h3>
+            <p data-i18n="whyUs.bilingual.body">الرياضيات والعلوم تُدرّس أحيانًا بالإنجليزية وأحيانًا بالعربية، فيتعلم الطالب أن يفكر باللغتين لا أن يترجم بينهما.</p>
           </div>
           <div class="feature">
-            <span class="feature-icon" aria-hidden="true">🎨</span>
-            <h3 data-i18n="whyUs.activities.title">أنشطة إثرائية</h3>
-            <p data-i18n="whyUs.activities.body">فعاليات ويوم اللغة الإنجليزية وأنشطة تفاعلية تبني الثقة والمهارات.</p>
+            <span class="feature-icon" aria-hidden="true">✎</span>
+            <h3 data-i18n="whyUs.activities.title">يوم اللغة الإنجليزية كل فصل دراسي</h3>
+            <p data-i18n="whyUs.activities.body">مسرحيات وعروض ومسابقات يقودها الطلاب أنفسهم بالإنجليزية، لا عرض يشاهده الأهل فقط.</p>
           </div>
           <div class="feature">
-            <span class="feature-icon" aria-hidden="true">💬</span>
-            <h3 data-i18n="whyUs.communication.title">تواصل مستمر مع الأهل</h3>
-            <p data-i18n="whyUs.communication.body">تحديثات دورية عن تقدّم ابنك أكاديميًا وسلوكيًا.</p>
+            <span class="feature-icon" aria-hidden="true">✓</span>
+            <h3 data-i18n="whyUs.communication.title">تقرير أسبوعي، لا تقرير آخر الفصل فقط</h3>
+            <p data-i18n="whyUs.communication.body">تعرفين كيف كان أسبوع ابنك أكاديميًا وسلوكيًا، لا أن تفاجئي بالتقرير النهائي.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="gallery" class="gallery reveal">
+    <section id="gallery" class="gallery">
       <div class="container">
-        <h2 data-i18n="gallery.title">معرض الصور</h2>
+        <h2 class="font-display" data-i18n="gallery.title">من دفاتر الفصل</h2>
         <p class="placeholder-note" data-i18n="gallery.note">صور توضيحية مؤقتة &mdash; سيتم استبدالها بصور حقيقية من المدرسة.</p>
         <div class="gallery-grid" aria-hidden="true">
           <div class="gallery-item ph-1"></div>
@@ -183,10 +178,32 @@
       </div>
     </section>
 
-    <section id="register" class="register reveal">
+    <section id="testimonials" class="testimonials">
+      <div class="container">
+        <h2 class="font-display" data-i18n="testimonials.title">هوامش من دفتر أولياء الأمور</h2>
+        <p class="placeholder-note" data-i18n="testimonials.note">آراء توضيحية مؤقتة.</p>
+        <div class="testimonial-track" id="testimonial-track">
+          <blockquote class="testimonial active">
+            <p data-i18n="testimonials.q1.body">"في بداية العام كان يخلط بين الحروف العربية والإنجليزية عند الكتابة. بعد فصل دراسي واحد، صار يميّز بينهما بثقة تامة."</p>
+            <cite data-i18n="testimonials.q1.author">&mdash; والدة طالب في المرحلة الابتدائية</cite>
+          </blockquote>
+          <blockquote class="testimonial">
+            <p data-i18n="testimonials.q2.body">"أول مرة أتلقى فيها ملاحظة أسبوعية حقيقية عن ابنتي، لا رسالة عامة تُرسل لكل الأهل."</p>
+            <cite data-i18n="testimonials.q2.author">&mdash; والدة طالبة في الحضانة</cite>
+          </blockquote>
+          <blockquote class="testimonial">
+            <p data-i18n="testimonials.q3.body">"لاحظت أن ابني بدأ يحكي لي عن حصة العلوم بالإنجليزية دون أن أطلب منه ذلك. هذا وحده أقنعني بصحة القرار."</p>
+            <cite data-i18n="testimonials.q3.author">&mdash; ولي أمر في المرحلة الإعدادية</cite>
+          </blockquote>
+        </div>
+        <div class="testimonial-dots" id="testimonial-dots"></div>
+      </div>
+    </section>
+
+    <section id="register" class="register">
       <div class="container register-inner">
-        <h2 data-i18n="register.title">سجلي اهتمامك</h2>
-        <p data-i18n="register.subtitle">أرسلي بياناتك وسنتواصل معك في أقرب وقت.</p>
+        <h2 class="font-display" data-i18n="register.title">اكتبي أول سطر في ملفه</h2>
+        <p data-i18n="register.subtitle">أرسلي بياناتك، وسيتواصل معك فريق القبول خلال يومي عمل.</p>
 
         <form id="registration-form" novalidate>
           <div class="form-row">
@@ -232,10 +249,10 @@
       </div>
     </section>
 
-    <section id="contact" class="contact reveal">
+    <section id="contact" class="contact">
       <div class="container contact-inner">
         <div class="contact-details">
-          <h2 data-i18n="contact.title">تواصلي معنا</h2>
+          <h2 class="font-display" data-i18n="contact.title">تواصلي معنا</h2>
           <ul>
             <li>
               <strong data-i18n="contact.address.label">العنوان:</strong>
